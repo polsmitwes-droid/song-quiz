@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Угадай трек</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f17;
+      color: #f2f2f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    .app { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #9a9ab0; }
+    .score { color: #ffd166; font-weight: 700; }
+    .card {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1a1a28;
+      border: 1px solid #2b2b42;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      position: relative;
+    }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .loader { color: #9a9ab0; font-size: 15px; line-height: 1.4; }
+    .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    button {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid #2f2f4a;
+      background: #1c1c2e;
+      color: #f2f2f7;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.65; cursor: default; }
+    .btn-primary { background: #5865f2; border-color: #5865f2; }
+    .btn-correct { background: #1f7a4c !important; border-color: #2ecc71 !important; }
+    .btn-wrong { background: #8f2424 !important; border-color: #e74c3c !important; }
+    .hidden { display: none !important; }
+    input[type="file"] { display: none; }
+    .small-btn { background: transparent; border: none; color: #7f8cff; width: auto; padding: 4px 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <span>Счет: <span class="score" id="score">0</span></span>
+      <button class="small-btn hidden" id="changePhotoBtn">Сменить фото</button>
+    </div>
+
+    <div class="card" id="card">
+      <div class="loader" id="placeholder">Загрузи селфи - нейросеть впишет тебя в сюжет случайного трека</div>
+      <img id="roundImg" class="hidden" alt="Сцена из трека" />
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" />
+    <button class="btn-primary" id="uploadBtn">Выбрать фото</button>
+
+    <div class="options hidden" id="options"></div>
+    <button class="btn-primary hidden" id="nextBtn">Следующий трек</button>
+  </div>
+
+  <script>
+    // Впиши сюда URL твоего бэкенда с Render (без слэша в конце)
+    const API_URL = "https://ТВОЙ-СЕРВИС.onrender.com";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const fileInput = document.getElementById("fileInput");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const changePhotoBtn = document.getElementById("changePhotoBtn");
+    const placeholder = document.getElementById("placeholder");
+    const roundImg = document.getElementById("roundImg");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreEl = document.getElementById("score");
+
+    let photoBlob = null;
+    let currentToken = null;
+    let score = 0;
+
+    uploadBtn.onclick = () => fileInput.click();
+    changePhotoBtn.onclick = () => fileInput.click();
+    nextBtn.onclick = () => startRound();
+
+    fileInput.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      photoBlob = await resizeImage(file, 768);
+      uploadBtn.classList.add("hidden");
+      changePhotoBtn.classList.remove("hidden");
+      startRound();
+    };
+
+    function resizeImage(file, maxSize) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.85);
+        };
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    async function startRound() {
+      nextBtn.classList.add("hidden");
+      optionsEl.classList.add("hidden");
+      optionsEl.innerHTML = "";
+      roundImg.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+      placeholder.textContent = "Рисую сцену... (первый запуск может занять до минуты)";
+
+      const form = new FormData();
+      form.append("photo", photoBlob, "selfie.jpg");
+
+      try {
+        const res = await fetch(`${API_URL}/round`, { method: "POST", body: form });
+        if (!res.ok) throw new Error(`Ошибка ${res.status}`);
+        const data = await res.json();
+
+        currentToken = data.token;
+        roundImg.src = data.image;
+        roundImg.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+
+        data.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.onclick = () => pickOption(btn, opt);
+          optionsEl.appendChild(btn);
+        });
+        optionsEl.classList.remove("hidden");
+      } catch (err) {
+        placeholder.textContent = `Не вышло: ${err.message}. Проверь API_URL и логи бэкенда.`;
+        nextBtn.textContent = "Попробовать еще раз";
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    async function pickOption(clickedBtn, choice) {
+      const buttons = [...optionsEl.querySelectorAll("button")];
+      buttons.forEach((b) => (b.disabled = true));
+
+      try {
+        const res = await fetch(`${API_URL}/check`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ choice, token: currentToken }),
+        });
+        const data = await res.json();
+        if (data.correct) {
+          clickedBtn.classList.add("btn-correct");
+          score += 1;
+          scoreEl.textContent = score;
+        } else {
+          clickedBtn.classList.add("btn-wrong");
+        }
+      } catch (e) {
+        clickedBtn.classList.add("btn-wrong");
+      }
+
+      nextBtn.textContent = "Следующий трек";
+      nextBtn.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
