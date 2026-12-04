@@ -9,8 +9,7 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from PIL import Image
-from google import genai
-from google.genai import types
+from huggingface_hub import InferenceClient
 
 app = FastAPI()
 
@@ -21,9 +20,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+client = InferenceClient(api_key=os.environ["HF_TOKEN"])
 SECRET = os.environ.get("ROUND_SECRET", "change-me-in-prod").encode()
-IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
+HF_MODEL = os.environ.get("HF_MODEL", "black-forest-labs/FLUX.1-Kontext-dev")
 
 with open("tracks.json", "r", encoding="utf-8") as f:
     TRACKS = json.load(f)
@@ -44,6 +43,9 @@ async def create_round(photo: UploadFile = File(...)):
     try:
         img = Image.open(io.BytesIO(raw)).convert("RGB")
         img.thumbnail((768, 768))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=85)
+        img_bytes = buf.getvalue()
     except Exception:
         raise HTTPException(status_code=400, detail="Битая картинка")
 
@@ -53,29 +55,24 @@ async def create_round(photo: UploadFile = File(...)):
     random.shuffle(options)
 
     prompt = (
-        f"Transform the person from the uploaded photo into the main character of a scene. "
-        f"Keep their facial features and likeness clearly recognizable. "
+        f"Transform the person from the photo into the main character of a scene. "
+        f"Keep their facial features clearly recognizable. "
         f"Art style: {track['style']}. "
-        f"Scene details (must include clearly): {track['anchors']}. "
-        f"Do not include any text, letters, logos, or watermarks in the image."
+        f"Scene details: {track['anchors']}. "
+        f"No text, letters, logos, or watermarks."
     )
 
-    response = client.models.generate_content(
-        model=IMAGE_MODEL,
-        contents=[prompt, img],
-        config=types.GenerateContentConfig(
-            response_modalities=["IMAGE"],
-        ),
-    )
-
-    image_b64 = None
-    for part in response.candidates[0].content.parts:
-        if part.inline_data and part.inline_data.data:
-            image_b64 = base64.b64encode(part.inline_data.data).decode("utf-8")
-            break
-
-    if not image_b64:
-        raise HTTPException(status_code=500, detail="Модель не вернула картинку")
+    try:
+        result_img = client.image_to_image(
+            image=img_bytes,
+            prompt=prompt,
+            model=HF_MODEL,
+        )
+        out = io.BytesIO()
+        result_img.save(out, format="PNG")
+        image_b64 = base64.b64encode(out.getvalue()).decode("utf-8")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Ошибка генерации: {e}")
 
     return {
         "image": f"data:image/png;base64,{image_b64}",
