@@ -1,0 +1,41 @@
+[
+  {
+    "id": "kish_kukla",
+    "artist": "Король и Шут",
+    "title": "Кукла колдуна",
+    "style": "dark gothic comic book illustration, Tim Burton aesthetic, heavy ink shadows, moody",
+    "anchors": "dark misty forest at night, glowing puppet strings attached to the person's hands, shadowy sorcerer silhouette in the background",
+    "decoys": [
+      "Король и Шут - Лесник",
+      "Король и Шут - Прыгну со скалы",
+      "Агата Кристи - Сказочная тайга",
+      "Сектор Газа - Туман"
+    ]
+  },
+  {
+    "id": "kino_pachka",
+    "artist": "Кино",
+    "title": "Пачка сигарет",
+    "style": "gritty 1980s Soviet noir poster, high contrast, film grain, muted cold colors",
+    "anchors": "holding a crumpled cigarette pack in one hand and a paper airplane ticket in the other, gloomy concrete courtyard, silver airplane wing visible in the gray sky",
+    "decoys": [
+      "Кино - Группа крови",
+      "Кино - Звезда по имени Солнце",
+      "Наутилус Помпилиус - Скованные одной цепью",
+      "ДДТ - Что такое осень"
+    ]
+  },
+  {
+    "id": "ddt_osen",
+    "artist": "ДДТ",
+    "title": "Что такое осень",
+    "style": "melancholic oil painting with rough brushstrokes, golden and slate gray palette, dramatic lighting",
+    "anchors": "standing in a rain-soaked autumn park, bright yellow maple leaves floating in puddles, dark stormy clouds overhead, wearing a wet trench coat",
+    "decoys": [
+      "Сплин - Выхода нет",
+      "ДДТ - Дождь",
+      "Лицей - Осень",
+      "Би-2 - Полковнику никто не пишет"
+    ]
+  }
+]
