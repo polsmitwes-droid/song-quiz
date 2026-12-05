@@ -5,7 +5,6 @@ import hmac
 import json
 import os
 import random
-import time
 import urllib.parse
 import urllib.request
 from fastapi import FastAPI, HTTPException
@@ -26,15 +25,24 @@ def make_token(answer: str) -> str:
 
 def pick_track_and_decoys():
     pool = [t for t in TRACKS if f"{t['artist']} - {t['title']}" not in RECENT_TRACKS]
-    if not pool: pool = TRACKS
+    if not pool:
+        pool = TRACKS
     track = random.choice(pool)
     correct_label = f"{track['artist']} - {track['title']}"
     RECENT_TRACKS.append(correct_label)
-    
+
     genre = track.get("genre")
-    same_genre = [f"{t['artist']} - {t['title']}" for t in TRACKS if t.get("genre") == genre and f"{t['artist']} - {t['title']}" != correct_label]
+    same_genre = [
+        f"{t['artist']} - {t['title']}"
+        for t in TRACKS
+        if t.get("genre") == genre and f"{t['artist']} - {t['title']}" != correct_label
+    ]
     if len(same_genre) < 3:
-        same_genre = [f"{t['artist']} - {t['title']}" for t in TRACKS if f"{t['artist']} - {t['title']}" != correct_label]
+        same_genre = [
+            f"{t['artist']} - {t['title']}"
+            for t in TRACKS
+            if f"{t['artist']} - {t['title']}" != correct_label
+        ]
     decoys = random.sample(same_genre, 3)
     options = decoys + [correct_label]
     random.shuffle(options)
@@ -48,22 +56,30 @@ class CheckRequest(BaseModel):
 async def create_round():
     track, correct_label, options = pick_track_and_decoys()
     scene = f"Cinematic artistic scene symbolizing the song {track['title']} by {track['artist']}, dramatic lighting, highly detailed, no text, no letters"
-    image_url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(scene)}?nologo=true"
+    seed = random.randint(1, 999999)
+    image_url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(scene)}?width=512&height=512&seed={seed}&nologo=true"
 
-    image_b64 = ""
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                image_b64 = base64.b64encode(resp.read()).decode("utf-8")
-                break
-        except Exception:
-            if attempt == 2:
-                image_b64 = ""
-            time.sleep(1)
+    try:
+        req = urllib.request.Request(
+            image_url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
+                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            ctype = resp.headers.get("Content-Type", "image/jpeg")
+            raw = resp.read()
+            print(f"POLLINATIONS OK: status={resp.status}, ctype={ctype}, bytes={len(raw)}")
+            if not ctype.startswith("image/") or len(raw) < 1000:
+                raise RuntimeError(f"Not an image: {ctype}, body={raw[:200]!r}")
+            image_b64 = base64.b64encode(raw).decode("utf-8")
+    except Exception as e:
+        print(f"POLLINATIONS FAIL: {type(e).__name__}: {e}")
+        raise HTTPException(status_code=500, detail=f"Image gen failed: {e}")
 
     return {
-        "image": f"data:image/jpeg;base64,{image_b64}" if image_b64 else "",
+        "image": f"data:{ctype};base64,{image_b64}",
         "options": options,
         "token": make_token(correct_label),
     }
