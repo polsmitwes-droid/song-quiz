@@ -59,7 +59,6 @@ async def create_round():
                 break
         except Exception:
             if attempt == 2:
-                # Если все 3 попытки сдохли, отдаем пустую картинку-заглушку вместо падения 500
                 image_b64 = ""
             time.sleep(1)
 
