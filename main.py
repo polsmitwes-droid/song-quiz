@@ -56,7 +56,6 @@ class CheckRequest(BaseModel):
 async def create_round():
     track, correct_label, options = pick_track_and_decoys()
     
-    # Берем стабильную рандомную качественную картинку из пула бесплатных фонов по хэшу трека
     bg_id = abs(hash(correct_label)) % 1000
     image_url = f"https://picsum.photos/seed/{bg_id}/512/512"
 
