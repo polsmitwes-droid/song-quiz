@@ -2,26 +2,27 @@ import os
 import json
 import urllib.request
 import urllib.parse
+import urllib.error
 
-GROK_API_KEY = os.environ.get("GROK_API_KEY")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 USERS_FILE = "users.json"
 
 def get_musical_fact():
     prompt = "Напиши короткий, интересный и неожиданный факт о музыке или свежую музыкальную новость в разговорном стиле. Добавь в конце призыв зайти в музыкальный квиз t.me/traccerr_bot/Quiz и сыграть парочку раундов. Уложись в 3-4 предложения, без лишней воды."
     
-    url = "https://api.x.ai/v1/chat/completions"
+    url = "https://api.groq.com/openai/v1/chat/completions"
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {GROK_API_KEY}"
+        "Authorization": f"Bearer {GROQ_API_KEY}",
+        "User-Agent": "Mozilla/5.0"
     }
     payload = {
         "messages": [
-            {"role": "system", "content": "Ты музыкальный редактор и занудный меломан."},
+            {"role": "system", "content": "Ты музыкальный редактор и меломан. Отвечай строго на русском языке."},
             {"role": "user", "content": prompt}
         ],
-        "model": "grok-beta",
-        "stream": False,
+        "model": "qwen/qwen3.8-27b",
         "temperature": 0.7
     }
     
@@ -30,8 +31,12 @@ def get_musical_fact():
         with urllib.request.urlopen(req) as response:
             res_data = json.loads(response.read().decode())
             return res_data["choices"][0]["message"]["content"]
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode()
+        print(f"Ошибка Groq API ({e.code}): {err_body}")
+        return "В музыке снова происходит что-то странное, заходи проверить в квиз t.me/traccerr_bot/Quiz!"
     except Exception as e:
-        print(f"Ошибка Grok API: {e}")
+        print(f"Ошибка: {e}")
         return "В музыке снова происходит что-то странное, заходи проверить в квиз t.me/traccerr_bot/Quiz!"
 
 def send_message(chat_id, text):
