@@ -55,31 +55,21 @@ class CheckRequest(BaseModel):
 @app.post("/round")
 async def create_round():
     track, correct_label, options = pick_track_and_decoys()
-    scene = f"Cinematic artistic scene symbolizing the song {track['title']} by {track['artist']}, dramatic lighting, highly detailed, no text, no letters"
-    seed = random.randint(1, 999999)
-    image_url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(scene)}?width=512&height=512&seed={seed}&nologo=true"
+    
+    # Берем стабильную рандомную качественную картинку из пула бесплатных фонов по хэшу трека
+    bg_id = abs(hash(correct_label)) % 1000
+    image_url = f"https://picsum.photos/seed/{bg_id}/512/512"
 
     try:
-        req = urllib.request.Request(
-            image_url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36",
-                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            ctype = resp.headers.get("Content-Type", "image/jpeg")
+        req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
             raw = resp.read()
-            print(f"POLLINATIONS OK: status={resp.status}, ctype={ctype}, bytes={len(raw)}")
-            if not ctype.startswith("image/") or len(raw) < 1000:
-                raise RuntimeError(f"Not an image: {ctype}, body={raw[:200]!r}")
             image_b64 = base64.b64encode(raw).decode("utf-8")
     except Exception as e:
-        print(f"POLLINATIONS FAIL: {type(e).__name__}: {e}")
-        raise HTTPException(status_code=500, detail=f"Image gen failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Image fetch failed: {e}")
 
     return {
-        "image": f"data:{ctype};base64,{image_b64}",
+        "image": f"data:image/jpeg;base64,{image_b64}",
         "options": options,
         "token": make_token(correct_label),
     }
