@@ -1,41 +1,107 @@
 [
   {
-    "id": "kish_kukla",
-    "artist": "Король и Шут",
-    "title": "Кукла колдуна",
-    "style": "dark gothic comic book illustration, Tim Burton aesthetic, heavy ink shadows, moody",
-    "anchors": "dark misty forest at night, glowing puppet strings attached to the person's hands, shadowy sorcerer silhouette in the background",
-    "decoys": [
-      "Король и Шут - Лесник",
-      "Король и Шут - Прыгну со скалы",
-      "Агата Кристи - Сказочная тайга",
-      "Сектор Газа - Туман"
-    ]
-  },
-  {
-    "id": "kino_pachka",
     "artist": "Кино",
     "title": "Пачка сигарет",
-    "style": "gritty 1980s Soviet noir poster, high contrast, film grain, muted cold colors",
-    "anchors": "holding a crumpled cigarette pack in one hand and a paper airplane ticket in the other, gloomy concrete courtyard, silver airplane wing visible in the gray sky",
-    "decoys": [
-      "Кино - Группа крови",
-      "Кино - Звезда по имени Солнце",
-      "Наутилус Помпилиус - Скованные одной цепью",
-      "ДДТ - Что такое осень"
-    ]
+    "decoys": ["Кино - Группа крови", "ДДТ - Что такое осень", "Наутилус Помпилиус - Скованные одной цепью"],
+    "style": "gritty 1980s Soviet noir photography, high contrast, film grain, muted cold colors",
+    "anchors": "close-up of a crumpled cigarette pack and a paper airplane ticket lying on a wet concrete ledge, gloomy Soviet courtyard, silver airplane wing visible in the gray sky"
   },
   {
-    "id": "ddt_osen",
+    "artist": "Кино",
+    "title": "Звезда по имени Солнце",
+    "decoys": ["Кино - Кукушка", "Агата Кристи - Как на войне", "Сплин - Мое сердце"],
+    "style": "epic dark atmospheric painting, dramatic chiaroscuro, dusty golden and charcoal tones",
+    "anchors": "ancient ruined city covered in white snow under a massive blazing yellow sun in a dark sky, a lone traveler in a dark coat standing on a hill"
+  },
+  {
     "artist": "ДДТ",
     "title": "Что такое осень",
-    "style": "melancholic oil painting with rough brushstrokes, golden and slate gray palette, dramatic lighting",
-    "anchors": "standing in a rain-soaked autumn park, bright yellow maple leaves floating in puddles, dark stormy clouds overhead, wearing a wet trench coat",
-    "decoys": [
-      "Сплин - Выхода нет",
-      "ДДТ - Дождь",
-      "Лицей - Осень",
-      "Би-2 - Полковнику никто не пишет"
-    ]
+    "decoys": ["ДДТ - Дождь", "Сплин - Выхода нет", "Би-2 - Серебро"],
+    "style": "melancholic oil painting, rich amber and slate gray palette, cinematic rain",
+    "anchors": "autumn wind blowing bright orange leaves across wet asphalt in an old St. Petersburg park, dark stormy clouds reflected in puddles, iron fence"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Лесник",
+    "decoys": ["Король и Шут - Прыгну со скалы", "Король и Шут - Мертвый анархист", "Ария - Штиль"],
+    "style": "dark gothic fairy tale illustration, Tim Burton meets Slavic folklore, eerie moonlight",
+    "anchors": "creepy old wooden cabin deep in a dark pine forest at night, a grinning bearded woodsman with a lantern standing at the door surrounded by glowing wolf eyes in the shadows"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Кукла колдуна",
+    "decoys": ["Король и Шут - Проклятый старый дом", "Агата Кристи - Сказочная тайга", "Кукрыниксы - По раскрашенной душе"],
+    "style": "gothic dark fantasy art, dramatic candlelight, purple and black tones",
+    "anchors": "an eerie old sorcerer holding a wooden marionette puppet on glowing strings inside a dark medieval tower, a pale young woman standing trance-like in the background"
+  },
+  {
+    "artist": "Ария",
+    "title": "Беспечный ангел",
+    "decoys": ["Ария - Улица роз", "Кипелов - Я свободен", "Король и Шут - Ели мясо мужики"],
+    "style": "dramatic heavy metal album cover art, fiery sunset, cinematic wide shot",
+    "anchors": "a lone biker in a black leather jacket riding a roaring chopper motorcycle down an endless desert highway at sunset, translucent white angel wings glowing behind him"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Полковнику никто не пишет",
+    "decoys": ["Би-2 - Варвара", "Сплин - Орбит без сахара", "Смысловые Галлюцинации - Вечно молодой"],
+    "style": "moody 1990s Russian crime cinema still, rain-soaked neon and shadows, cool blue-gray tones",
+    "anchors": "a lonely older military officer in a dark coat sitting at an empty cafe table by a rainy window, an empty mailbox outside in the pouring rain, night city street"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Выхода нет",
+    "decoys": ["Сплин - Романс", "Земфира - Искала", "Танцы Минус - Город"],
+    "style": "surreal urban photography, dim fluorescent lighting, gritty underground aesthetic",
+    "anchors": "an empty Moscow metro station at night, a train rushing past in motion blur, a glowing red NO EXIT sign above a dark concrete tunnel"
+  },
+  {
+    "artist": "Наутилус Помпилиус",
+    "title": "Прогулки по воде",
+    "decoys": ["Наутилус Помпилиус - Дыхание", "Аквариум - Город золотой", "Кино - Спокойная ночь"],
+    "style": "renaissance-inspired dramatic oil painting, golden hour light over dark waves",
+    "anchors": "a bearded fisherman sitting on a rocky shore looking in awe at a glowing robed figure walking barefoot across the surface of a calm sea"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Владивосток 2000",
+    "decoys": ["Мумий Тролль - Утекай", "Земфира - Ариведерчи", "Би-2 - Мой рок-н-ролл"],
+    "style": "retro-futuristic 1990s coastal poster art, vibrant teal and sunset orange",
+    "anchors": "giant suspension bridge over a Pacific bay at dusk, old cargo ships in the harbor, stylized sea waves and a bright neon 2000 glowing in the misty sky"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Сказочная тайга",
+    "decoys": ["Агата Кристи - Опиум для никого", "Наутилус Помпилиус - Крылья", "Пикник - Египтянин"],
+    "style": "psychedelic dark surrealism, neon mist, eerie fairy tale atmosphere",
+    "anchors": "a dense misty Siberian pine forest glowing with surreal violet and emerald lights, giant glowing mushrooms and a mysterious winding path leading into fog"
+  },
+  {
+    "artist": "Сектор Газа",
+    "title": "Туман",
+    "decoys": ["Сектор Газа - Лирика", "Сектор Газа - Демобилизация", "Гражданская Оборона - Все идет по плану"],
+    "style": "grim military realism, thick atmospheric fog, desaturated olive and gray",
+    "anchors": "silhouettes of soldiers walking through an impossibly thick white fog in a muddy field, a rusted barbed wire fence and faint glow of a campfire in the distance"
+  },
+  {
+    "artist": "Земфира",
+    "title": "Искала",
+    "decoys": ["Земфира - Хочешь", "Ночные Снайперы - 31 весна", "Сплин - Линия жизни"],
+    "style": "dramatic moody photography, deep reds and shadows, rainy night",
+    "anchors": "a woman walking alone through a rainy neon-lit night city holding a bright flashlight, searching dark alleyways, reflections on wet cobblestones"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Город",
+    "decoys": ["Смысловые Галлюцинации - Зачем топтать мою любовь", "Чайф - Аргентина-Ямайка", "Би-2 - Скользкие улицы"],
+    "style": "dreamy indie cinema aesthetic, pastel dawn sky, soft haze",
+    "anchors": "a magical sleeping city made of tall stone towers and glowing warm windows, empty bridge over a misty river at early dawn, soft golden clouds"
+  },
+  {
+    "artist": "Звери",
+    "title": "Районы-кварталы",
+    "decoys": ["Звери - До скорой встречи", "Жуки - Батарейка", "Уматурман - Прасковья"],
+    "style": "energetic 2000s urban photography, sunset over rooftops, warm orange and blue contrast",
+    "anchors": "panoramic view of endless Soviet panel apartment blocks at golden sunset, a young guy standing on a rooftop edge with arms spread wide looking at the city horizon"
   }
 ]
