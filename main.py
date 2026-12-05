@@ -2,9 +2,10 @@ import base64
 from collections import deque
 import hashlib
 import hmac
-json
+import json
 import os
 import random
+import time
 import urllib.parse
 import urllib.request
 from fastapi import FastAPI, HTTPException
@@ -29,7 +30,7 @@ def pick_track_and_decoys():
     track = random.choice(pool)
     correct_label = f"{track['artist']} - {track['title']}"
     RECENT_TRACKS.append(correct_label)
-
+    
     genre = track.get("genre")
     same_genre = [f"{t['artist']} - {t['title']}" for t in TRACKS if t.get("genre") == genre and f"{t['artist']} - {t['title']}" != correct_label]
     if len(same_genre) < 3:
@@ -48,13 +49,25 @@ async def create_round():
     track, correct_label, options = pick_track_and_decoys()
     scene = f"Cinematic artistic scene symbolizing the song {track['title']} by {track['artist']}, dramatic lighting, highly detailed, no text, no letters"
     image_url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(scene)}?nologo=true"
-    try:
-        req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            image_b64 = base64.b64encode(resp.read()).decode("utf-8")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Ошибка генерации картинки: {e}")
-    return {"image": f"data:image/jpeg;base64,{image_b64}", "options": options, "token": make_token(correct_label)}
+
+    image_b64 = ""
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                image_b64 = base64.b64encode(resp.read()).decode("utf-8")
+                break
+        except Exception:
+            if attempt == 2:
+                # Если все 3 попытки сдохли, отдаем пустую картинку-заглушку вместо падения 500
+                image_b64 = ""
+            time.sleep(1)
+
+    return {
+        "image": f"data:image/jpeg;base64,{image_b64}" if image_b64 else "",
+        "options": options,
+        "token": make_token(correct_label),
+    }
 
 @app.post("/check")
 async def check_answer(req: CheckRequest):
