@@ -28,19 +28,9 @@ CF_IMG_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 CF_LLM_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
 with open("tracks.json", "r", encoding="utf-8") as f:
-    FALLBACK_TRACKS = json.load(f)
+    TRACKS = json.load(f)
 
-RECENT_TRACKS = deque(maxlen=25)
-
-GENRE_HINTS = [
-    "классический русский рок 1980-х и 1990-х",
-    "русский рок 2000-х",
-    "культовый русский панк, готик-рок или альтернатива",
-    "хитовая русская поп-музыка 1990-х и 2000-х",
-    "легендарный зарубежный рок или металл (название и исполнитель на английском)",
-    "мировой поп-хит 1980-х - 2010-х (название и исполнитель на английском)",
-    "культовый советский или российский кинохит",
-]
+RECENT_TRACKS = deque(maxlen=40)
 
 
 def make_token(answer: str) -> str:
@@ -63,76 +53,63 @@ def cf_request(model: str, payload: dict, timeout: int = 45):
         return resp.headers.get("Content-Type", ""), resp.read()
 
 
-def generate_track_via_llm() -> dict:
-    genre = random.choice(GENRE_HINTS)
-    avoid = ", ".join(RECENT_TRACKS) if RECENT_TRACKS else "нет"
+def pick_track_and_decoys():
+    pool = [t for t in TRACKS if f"{t['artist']} - {t['title']}" not in RECENT_TRACKS]
+    if not pool:
+        pool = TRACKS
+    track = random.choice(pool)
+    correct_label = f"{track['artist']} - {track['title']}"
+    RECENT_TRACKS.append(correct_label)
 
-    system_msg = (
-        "Ты генератор раундов для музыкальной викторины. "
-        "Отвечай СТРОГО валидным JSON-объектом без пояснений и лишнего текста."
-    )
-    user_msg = f"""Придумай один реально существующий, очень известный трек в категории: {genre}.
-Не повторяй эти треки: {avoid}.
-
-Верни JSON строго такой структуры:
-{{
-  "artist": "Исполнитель",
-  "title": "Название песни",
-  "decoys": [
-    "Другой Исполнитель 1 - Другая Песня 1",
-    "Другой Исполнитель 2 - Другая Песня 2",
-    "Другой Исполнитель 3 - Другая Песня 3"
-  ],
-  "style": "visual art style in English (e.g. gritty 1990s cinema still, gothic oil painting)",
-  "anchors": "concrete visual scene in English illustrating the lyrics or title of the song as a clear clue, no text or letters"
-}}
-
-Правила:
-- Песня должна быть реально существующей и популярной, с ярким визуальным образом в тексте или названии.
-- В decoys ровно 3 реальные песни того же жанра и эпохи, НЕ совпадающие с правильным ответом.
-- Поля style и anchors строго на английском языке, конкретные и кинематографичные."""
-
-    _, raw = cf_request(
-        CF_LLM_MODEL,
-        {
-            "messages": [
-                {"role": "system", "content": system_msg},
-                {"role": "user", "content": user_msg},
-            ],
-            "temperature": 0.9,
-            "max_tokens": 400,
-        },
-        timeout=25,
-    )
-    body = json.loads(raw.decode("utf-8"))
-    content = body["result"]["response"]
-
-    if isinstance(content, dict):
-        track = content
-    else:
-        match = re.search(r"\{.*\}", content, re.DOTALL)
-        if not match:
-            raise ValueError("No JSON object in LLM response")
-        track = json.loads(match.group(0))
-
-    artist = str(track["artist"]).strip()
-    title = str(track["title"]).strip()
-    correct_label = f"{artist} - {title}"
-    decoys = [
-        str(d).strip()
-        for d in track.get("decoys", [])
-        if str(d).strip() and str(d).strip().lower() != correct_label.lower()
+    genre = track.get("genre")
+    same_genre = [
+        f"{t['artist']} - {t['title']}"
+        for t in TRACKS
+        if t.get("genre") == genre and f"{t['artist']} - {t['title']}" != correct_label
     ]
-    if len(decoys) < 3 or not track.get("anchors") or not track.get("style"):
-        raise ValueError("Incomplete track data")
+    if len(same_genre) < 3:
+        same_genre = [
+            f"{t['artist']} - {t['title']}"
+            for t in TRACKS
+            if f"{t['artist']} - {t['title']}" != correct_label
+        ]
+    decoys = random.sample(same_genre, 3)
+    options = decoys + [correct_label]
+    random.shuffle(options)
+    return track, correct_label, options
 
-    return {
-        "artist": artist,
-        "title": title,
-        "decoys": decoys[:3],
-        "style": str(track["style"]).strip(),
-        "anchors": str(track["anchors"]).strip(),
-    }
+
+def generate_visual_prompt(artist: str, title: str) -> str:
+    system_msg = (
+        "You are an art director for a music guessing quiz. "
+        "Given a song artist and title, create a vivid, concrete visual scene in English "
+        "that illustrates the literal title, famous lyrics, or iconic imagery of the song as a clear clue. "
+        "Never include any text, letters, numbers, or song titles in the scene. "
+        "Reply with ONLY a single concise image prompt in English (2-3 sentences), no intro."
+    )
+    user_msg = f"Song: {artist} - {title}"
+
+    try:
+        _, raw = cf_request(
+            CF_LLM_MODEL,
+            {
+                "messages": [
+                    {"role": "system", "content": system_msg},
+                    {"role": "user", "content": user_msg},
+                ],
+                "temperature": 0.85,
+                "max_tokens": 180,
+            },
+            timeout=20,
+        )
+        body = json.loads(raw.decode("utf-8"))
+        scene = str(body["result"]["response"]).strip()
+        if scene:
+            return f"{scene}. Cinematic lighting, highly detailed, no text, no letters, no watermarks."
+    except Exception:
+        pass
+
+    return f"Cinematic artistic scene symbolizing the song {title} by {artist}, dramatic lighting, no text, no letters."
 
 
 class CheckRequest(BaseModel):
@@ -142,23 +119,8 @@ class CheckRequest(BaseModel):
 
 @app.post("/round")
 async def create_round():
-    try:
-        track = generate_track_via_llm()
-    except Exception:
-        track = random.choice(FALLBACK_TRACKS)
-
-    correct_label = f"{track['artist']} - {track['title']}"
-    RECENT_TRACKS.append(correct_label)
-
-    options = random.sample(track["decoys"], 3) + [correct_label]
-    random.shuffle(options)
-
-    prompt = (
-        f"Cinematic scene illustrating a song. "
-        f"Art style: {track['style']}. "
-        f"Scene details: {track['anchors']}. "
-        f"No text, letters, logos, or watermarks."
-    )
+    track, correct_label, options = pick_track_and_decoys()
+    prompt = generate_visual_prompt(track["artist"], track["title"])
 
     try:
         ctype, raw = cf_request(CF_IMG_MODEL, {"prompt": prompt, "steps": 4}, timeout=45)

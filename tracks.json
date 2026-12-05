@@ -1,107 +1,1947 @@
 [
   {
     "artist": "Кино",
-    "title": "Пачка сигарет",
-    "decoys": ["Кино - Группа крови", "ДДТ - Что такое осень", "Наутилус Помпилиус - Скованные одной цепью"],
-    "style": "gritty 1980s Soviet noir photography, high contrast, film grain, muted cold colors",
-    "anchors": "close-up of a crumpled cigarette pack and a paper airplane ticket lying on a wet concrete ledge, gloomy Soviet courtyard, silver airplane wing visible in the gray sky"
+    "title": "Звезда по имени Солнце",
+    "genre": "ru_rock"
   },
   {
     "artist": "Кино",
-    "title": "Звезда по имени Солнце",
-    "decoys": ["Кино - Кукушка", "Агата Кристи - Как на войне", "Сплин - Мое сердце"],
-    "style": "epic dark atmospheric painting, dramatic chiaroscuro, dusty golden and charcoal tones",
-    "anchors": "ancient ruined city covered in white snow under a massive blazing yellow sun in a dark sky, a lone traveler in a dark coat standing on a hill"
+    "title": "Группа крови",
+    "genre": "ru_rock"
   },
   {
-    "artist": "ДДТ",
-    "title": "Что такое осень",
-    "decoys": ["ДДТ - Дождь", "Сплин - Выхода нет", "Би-2 - Серебро"],
-    "style": "melancholic oil painting, rich amber and slate gray palette, cinematic rain",
-    "anchors": "autumn wind blowing bright orange leaves across wet asphalt in an old St. Petersburg park, dark stormy clouds reflected in puddles, iron fence"
+    "artist": "Кино",
+    "title": "Хочу перемен",
+    "genre": "ru_rock"
   },
   {
-    "artist": "Король и Шут",
-    "title": "Лесник",
-    "decoys": ["Король и Шут - Прыгну со скалы", "Король и Шут - Мертвый анархист", "Ария - Штиль"],
-    "style": "dark gothic fairy tale illustration, Tim Burton meets Slavic folklore, eerie moonlight",
-    "anchors": "creepy old wooden cabin deep in a dark pine forest at night, a grinning bearded woodsman with a lantern standing at the door surrounded by glowing wolf eyes in the shadows"
+    "artist": "Кино",
+    "title": "Пачка сигарет",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кино",
+    "title": "Кукушка",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кино",
+    "title": "Закрой за мной дверь, я ухожу",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кино",
+    "title": "Спокойная ночь",
+    "genre": "ru_rock"
   },
   {
     "artist": "Король и Шут",
     "title": "Кукла колдуна",
-    "decoys": ["Король и Шут - Проклятый старый дом", "Агата Кристи - Сказочная тайга", "Кукрыниксы - По раскрашенной душе"],
-    "style": "gothic dark fantasy art, dramatic candlelight, purple and black tones",
-    "anchors": "an eerie old sorcerer holding a wooden marionette puppet on glowing strings inside a dark medieval tower, a pale young woman standing trance-like in the background"
+    "genre": "ru_rock"
   },
   {
-    "artist": "Ария",
-    "title": "Беспечный ангел",
-    "decoys": ["Ария - Улица роз", "Кипелов - Я свободен", "Король и Шут - Ели мясо мужики"],
-    "style": "dramatic heavy metal album cover art, fiery sunset, cinematic wide shot",
-    "anchors": "a lone biker in a black leather jacket riding a roaring chopper motorcycle down an endless desert highway at sunset, translucent white angel wings glowing behind him"
+    "artist": "Король и Шут",
+    "title": "Лесник",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Проклятый старый дом",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Дурак и молния",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Прыгну со скалы",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Мёртвый Анархист",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Король и Шут",
+    "title": "Танец злобного гения",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "Что такое осень",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "Это всё…",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "Родина",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "Просвистела",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "Метель",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "В последнюю осень",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "ДДТ",
+    "title": "Осенняя",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Мой рок-н-ролл",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Варвара",
+    "genre": "ru_rock"
   },
   {
     "artist": "Би-2",
     "title": "Полковнику никто не пишет",
-    "decoys": ["Би-2 - Варвара", "Сплин - Орбит без сахара", "Смысловые Галлюцинации - Вечно молодой"],
-    "style": "moody 1990s Russian crime cinema still, rain-soaked neon and shadows, cool blue-gray tones",
-    "anchors": "a lonely older military officer in a dark coat sitting at an empty cafe table by a rainy window, an empty mailbox outside in the pouring rain, night city street"
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Молитва",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Серебро",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Моя любовь",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Би-2",
+    "title": "Волки",
+    "genre": "ru_rock"
   },
   {
     "artist": "Сплин",
     "title": "Выхода нет",
-    "decoys": ["Сплин - Романс", "Земфира - Искала", "Танцы Минус - Город"],
-    "style": "surreal urban photography, dim fluorescent lighting, gritty underground aesthetic",
-    "anchors": "an empty Moscow metro station at night, a train rushing past in motion blur, a glowing red NO EXIT sign above a dark concrete tunnel"
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Романс",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Танцуй!",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Моё сердце",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Линия жизни",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Остаёмся зимовать",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сплин",
+    "title": "Весь этот бред",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Штиль",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Потерянный рай",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Возьми моё сердце",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Осколок льда",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Беспечный ангел",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Улица Роз",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ария",
+    "title": "Там высоко",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Наутилус Помпилиус",
+    "title": "Крылья",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Наутилус Помпилиус",
+    "title": "Я хочу быть с тобой",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Наутилус Помпилиус",
+    "title": "Дыхание",
+    "genre": "ru_rock"
   },
   {
     "artist": "Наутилус Помпилиус",
     "title": "Прогулки по воде",
-    "decoys": ["Наутилус Помпилиус - Дыхание", "Аквариум - Город золотой", "Кино - Спокойная ночь"],
-    "style": "renaissance-inspired dramatic oil painting, golden hour light over dark waves",
-    "anchors": "a bearded fisherman sitting on a rocky shore looking in awe at a glowing robed figure walking barefoot across the surface of a calm sea"
+    "genre": "ru_rock"
   },
   {
-    "artist": "Мумий Тролль",
-    "title": "Владивосток 2000",
-    "decoys": ["Мумий Тролль - Утекай", "Земфира - Ариведерчи", "Би-2 - Мой рок-н-ролл"],
-    "style": "retro-futuristic 1990s coastal poster art, vibrant teal and sunset orange",
-    "anchors": "giant suspension bridge over a Pacific bay at dusk, old cargo ships in the harbor, stylized sea waves and a bright neon 2000 glowing in the misty sky"
+    "artist": "Наутилус Помпилиус",
+    "title": "Скованные одной цепью",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Наутилус Помпилиус",
+    "title": "Одинокая птица",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Наутилус Помпилиус",
+    "title": "Зверь",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Как на войне",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Чёрная луна",
+    "genre": "ru_rock"
   },
   {
     "artist": "Агата Кристи",
     "title": "Сказочная тайга",
-    "decoys": ["Агата Кристи - Опиум для никого", "Наутилус Помпилиус - Крылья", "Пикник - Египтянин"],
-    "style": "psychedelic dark surrealism, neon mist, eerie fairy tale atmosphere",
-    "anchors": "a dense misty Siberian pine forest glowing with surreal violet and emerald lights, giant glowing mushrooms and a mysterious winding path leading into fog"
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Моряк",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Опиум для никого",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Ковёр вертолёт",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Агата Кристи",
+    "title": "Никогда",
+    "genre": "ru_rock"
   },
   {
     "artist": "Сектор Газа",
     "title": "Туман",
-    "decoys": ["Сектор Газа - Лирика", "Сектор Газа - Демобилизация", "Гражданская Оборона - Все идет по плану"],
-    "style": "grim military realism, thick atmospheric fog, desaturated olive and gray",
-    "anchors": "silhouettes of soldiers walking through an impossibly thick white fog in a muddy field, a rusted barbed wire fence and faint glow of a campfire in the distance"
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сектор Газа",
+    "title": "30 Лет",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сектор Газа",
+    "title": "Демобилизация",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сектор Газа",
+    "title": "Твой звонок",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Сектор Газа",
+    "title": "Самые лучшие тачки",
+    "genre": "ru_rock"
   },
   {
     "artist": "Земфира",
-    "title": "Искала",
-    "decoys": ["Земфира - Хочешь", "Ночные Снайперы - 31 весна", "Сплин - Линия жизни"],
-    "style": "dramatic moody photography, deep reds and shadows, rainy night",
-    "anchors": "a woman walking alone through a rainy neon-lit night city holding a bright flashlight, searching dark alleyways, reflections on wet cobblestones"
+    "title": "ИСКАЛА",
+    "genre": "ru_rock"
   },
   {
-    "artist": "Танцы Минус",
-    "title": "Город",
-    "decoys": ["Смысловые Галлюцинации - Зачем топтать мою любовь", "Чайф - Аргентина-Ямайка", "Би-2 - Скользкие улицы"],
-    "style": "dreamy indie cinema aesthetic, pastel dawn sky, soft haze",
-    "anchors": "a magical sleeping city made of tall stone towers and glowing warm windows, empty bridge over a misty river at early dawn, soft golden clouds"
+    "artist": "Земфира",
+    "title": "ХОЧЕШЬ?",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Земфира",
+    "title": "П.М.М.Л.",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Земфира",
+    "title": "ромашки",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Земфира",
+    "title": "ариведерчи",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Земфира",
+    "title": "НЕ ОТПУСКАЙ",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Земфира",
+    "title": "Прогулка",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Владивосток 2000",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Утекай",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Медведица",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Это по любви",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Дельфины",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Невеста?",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Мумий Тролль",
+    "title": "Такие девчонки",
+    "genre": "ru_rock"
   },
   {
     "artist": "Звери",
     "title": "Районы-кварталы",
-    "decoys": ["Звери - До скорой встречи", "Жуки - Батарейка", "Уматурман - Прасковья"],
-    "style": "energetic 2000s urban photography, sunset over rooftops, warm orange and blue contrast",
-    "anchors": "panoramic view of endless Soviet panel apartment blocks at golden sunset, a young guy standing on a rooftop edge with arms spread wide looking at the city horizon"
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Звери",
+    "title": "До скорой встречи!",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Звери",
+    "title": "Дожди-пистолеты",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Звери",
+    "title": "Напитки покрепче",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Звери",
+    "title": "Для тебя",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Звери",
+    "title": "Всё, что касается",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Звери",
+    "title": "Просто такая сильная любовь",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Я Свободен",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Я Здесь",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Возьми Моё Сердце",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Вавилон",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Потерянный Рай",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Пророк",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Кипелов",
+    "title": "Реки Времён",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "Никто не услышит",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "Не спеши",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "В её глазах",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "Аргентина-Ямайка - 5:0",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "17 лет",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "Не со мной",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Чайф",
+    "title": "С войны",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Город",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Цветут цветы",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Половинка",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "10 Капель",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Иду",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Не меняй меня",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Танцы Минус",
+    "title": "Из Ленинграда",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Вечно молодой",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Зачем топтать мою любовь",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Звёзды 3000",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Всё в порядке",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Розовые очки",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Разум когда-нибудь победит",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Последнее признание",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Пикник",
+    "title": "У шамана три руки",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Пикник",
+    "title": "Из мышеловки",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Пикник",
+    "title": "Королевство кривых",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Пикник",
+    "title": "Египтянин",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Пикник",
+    "title": "Фиолетово-чёрный",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Пикник",
+    "title": "Там, на самом краю земли",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "В платье белом",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "Капитал",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "Ау",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "Воины света",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "Ты кинула",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "Яблони",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ляпис Трубецкой",
+    "title": "Я верю",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "секунду назад",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "31-я весна",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "катастрофически",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "ты дарила мне розы",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "неторопливая любовь",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "морячок",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Ночные Снайперы",
+    "title": "инстаграм",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Прощание",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Отпускай",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Перезаряжай",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Где ты",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Выдыхай",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Красота",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Три дня дождя",
+    "title": "Негативное мышление",
+    "genre": "ru_rock"
+  },
+  {
+    "artist": "Руки Вверх",
+    "title": "Крошка моя",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Руки Вверх",
+    "title": "Он тебя целует",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Руки Вверх",
+    "title": "Ай-яй-яй",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Руки Вверх",
+    "title": "18 мне уже",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Руки Вверх",
+    "title": "Студент",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Руки Вверх",
+    "title": "Чужие губы",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Zivert",
+    "title": "Beverly Hills",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Zivert",
+    "title": "Life",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Zivert",
+    "title": "БАНК",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Zivert",
+    "title": "Зелёные волны",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Zivert",
+    "title": "Эгоистка",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Zivert",
+    "title": "ЯТЛ",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Баста",
+    "title": "На заре",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Баста",
+    "title": "Урбан",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Баста",
+    "title": "Кинолента",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Баста",
+    "title": "Выпускной",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Баста",
+    "title": "Где ты теперь и с кем",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Баста",
+    "title": "Я почти погиб",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "МакSим",
+    "title": "Заведи",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "МакSим",
+    "title": "Знаешь ли ты",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "МакSим",
+    "title": "Ветром стать",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "МакSим",
+    "title": "Как Летать",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "МакSим",
+    "title": "Дорога",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "МакSим",
+    "title": "Дождь",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Валерий Меладзе",
+    "title": "Красиво",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Валерий Меладзе",
+    "title": "Как ты красива сегодня",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Валерий Меладзе",
+    "title": "Небеса",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Валерий Меладзе",
+    "title": "Самба белого мотылька",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Валерий Меладзе",
+    "title": "Салют, Вера",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Валерий Меладзе",
+    "title": "Текила-любовь",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дима Билан",
+    "title": "Я твой номер один",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дима Билан",
+    "title": "На берегу неба",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дима Билан",
+    "title": "Невозможное возможно",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дима Билан",
+    "title": "Это была любовь",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дима Билан",
+    "title": "Я просто люблю тебя",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дима Билан",
+    "title": "Задыхаюсь",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Сергей Лазарев",
+    "title": "В Самое Сердце",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Сергей Лазарев",
+    "title": "Так красиво",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Сергей Лазарев",
+    "title": "Если бы я мог",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Сергей Лазарев",
+    "title": "Даже Если Ты Уйдёшь",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Сергей Лазарев",
+    "title": "Снег в океане",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Сергей Лазарев",
+    "title": "Сдавайся",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "ANNA ASTI",
+    "title": "По барам",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "ANNA ASTI",
+    "title": "Царица",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "ANNA ASTI",
+    "title": "Повело",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "ANNA ASTI",
+    "title": "Ночью на кухне",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "ANNA ASTI",
+    "title": "Феникс",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "ANNA ASTI",
+    "title": "Верю в тебя",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Miyagi",
+    "title": "Самурай",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Miyagi",
+    "title": "Патрон",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Miyagi",
+    "title": "Корабли",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Miyagi",
+    "title": "Marlboro",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Miyagi",
+    "title": "Sorry",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Miyagi",
+    "title": "Angel",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Скриптонит",
+    "title": "Slow Mo",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Скриптонит",
+    "title": "Петербург",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Скриптонит",
+    "title": "Bad boys",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Скриптонит",
+    "title": "Цепи - ленты",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Скриптонит",
+    "title": "мегаполис",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Скриптонит",
+    "title": "Ковры",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Егор Крид",
+    "title": "Потрачу",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Егор Крид",
+    "title": "Будильник",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Егор Крид",
+    "title": "Самая самая",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Егор Крид",
+    "title": "Девочка с картинки",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Егор Крид",
+    "title": "KARMA",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Егор Крид",
+    "title": "милый ублюдок",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Люся Чеботина",
+    "title": "КАБЛУК",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Люся Чеботина",
+    "title": "ЗА БЫВШЕГО",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Люся Чеботина",
+    "title": "ПЛАКАЛ ГОЛЛИВУД",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Люся Чеботина",
+    "title": "СОЛНЦЕ МОНАКО",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Люся Чеботина",
+    "title": "ПО БАРАБАНУ",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Люся Чеботина",
+    "title": "ЛУЧШАЯ ПОДРУГА",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Ёлка",
+    "title": "Грею счастье",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Ёлка",
+    "title": "Прованс",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Ёлка",
+    "title": "Не брошу на полпути",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Ёлка",
+    "title": "На большом воздушном шаре",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Ёлка",
+    "title": "Всё зависит от нас",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Ёлка",
+    "title": "Моревнутри",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дискотека Авария",
+    "title": "Новогодняя",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дискотека Авария",
+    "title": "Если хочешь остаться",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дискотека Авария",
+    "title": "Небо",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дискотека Авария",
+    "title": "К.У.К.Л.А.",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дискотека Авария",
+    "title": "Пей пиво",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Дискотека Авария",
+    "title": "Фантазёр",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Иванушки International",
+    "title": "Где-то",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Иванушки International",
+    "title": "Тополиный пух",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Иванушки International",
+    "title": "Тучи",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Иванушки International",
+    "title": "Снегири",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Иванушки International",
+    "title": "Реви",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Иванушки International",
+    "title": "Кукла",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Монеточка",
+    "title": "Каждый раз",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Монеточка",
+    "title": "Монополия",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Монеточка",
+    "title": "Это было в России",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Монеточка",
+    "title": "Селфхарм",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Монеточка",
+    "title": "Нимфоманка",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Монеточка",
+    "title": "Папина любовница",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "INSTASAMKA",
+    "title": "ЗА ДЕНЬГИ ДА",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "INSTASAMKA",
+    "title": "Пампим нефть",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "INSTASAMKA",
+    "title": "КАК MOMMY",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "INSTASAMKA",
+    "title": "POPSTAR",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "INSTASAMKA",
+    "title": "Отключаю телефон",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "INSTASAMKA",
+    "title": "Мой мармеладный",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Мот",
+    "title": "Шадэ",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Мот",
+    "title": "Капкан",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Мот",
+    "title": "Мурашками",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Мот",
+    "title": "Намёк на нас",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Мот",
+    "title": "Случайности не случайны",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Мот",
+    "title": "Август - это ты",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "JONY",
+    "title": "Камин",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "JONY",
+    "title": "Ты пари",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "JONY",
+    "title": "Комета",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "JONY",
+    "title": "Как любовь твою понять?",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "JONY",
+    "title": "Ты беспощадна",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "JONY",
+    "title": "Мир сошёл с ума",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "NILETTO",
+    "title": "Любимка",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "NILETTO",
+    "title": "Худи",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "NILETTO",
+    "title": "Не вспоминай",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "NILETTO",
+    "title": "Счастливым",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "NILETTO",
+    "title": "Громче города",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "NILETTO",
+    "title": "Ты такая красивая",
+    "genre": "ru_pop"
+  },
+  {
+    "artist": "Михаил Круг",
+    "title": "Фраер",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Круг",
+    "title": "Девочка-пай",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Круг",
+    "title": "Кольщик",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Круг",
+    "title": "Жиган-лимон",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Круг",
+    "title": "Владимирский централ",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Круг",
+    "title": "Исповедь",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Шуфутинский",
+    "title": "Еврейский портной",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Шуфутинский",
+    "title": "3-е сентября",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Шуфутинский",
+    "title": "Марджанджа",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Шуфутинский",
+    "title": "Ночной гость",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Шуфутинский",
+    "title": "Пальма-де-Майорка",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Михаил Шуфутинский",
+    "title": "Левый берег Дона",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Стас Михайлов",
+    "title": "Там",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Стас Михайлов",
+    "title": "Все для тебя",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Стас Михайлов",
+    "title": "Я буду очень тебя беречь!",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Стас Михайлов",
+    "title": "Она",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Стас Михайлов",
+    "title": "Золотое сердце",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Стас Михайлов",
+    "title": "Возьми мою руку",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Александр Розенбаум",
+    "title": "Утиная охота",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Александр Розенбаум",
+    "title": "Вальс-бостон",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Александр Розенбаум",
+    "title": "Ау",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Александр Розенбаум",
+    "title": "Налетела грусть",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Александр Розенбаум",
+    "title": "Вещая судьба",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Александр Розенбаум",
+    "title": "Есаул молоденький",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Сергей Трофимов",
+    "title": "Ветер в голове",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Сергей Трофимов",
+    "title": "Я скучаю по тебе",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Сергей Трофимов",
+    "title": "Снегири",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Сергей Трофимов",
+    "title": "Я привык улыбаться людям",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Сергей Трофимов",
+    "title": "Интернет",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Сергей Трофимов",
+    "title": "Боже, какой пустяк",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Бутырка",
+    "title": "А для вас я никто",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Бутырка",
+    "title": "Запахло весной",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Бутырка",
+    "title": "Аттестат",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Бутырка",
+    "title": "Шарик",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Бутырка",
+    "title": "Девчонка с центра",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Бутырка",
+    "title": "Не трогай осень",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Ирина Круг",
+    "title": "Шанель",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Ирина Круг",
+    "title": "Дом на горе",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Ирина Круг",
+    "title": "Фамилия",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Ирина Круг",
+    "title": "Привет, малыш!",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Ирина Круг",
+    "title": "Моя Королева",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Ирина Круг",
+    "title": "Когда-нибудь растает лед",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Елена Ваенга",
+    "title": "Курю",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Елена Ваенга",
+    "title": "Шопен",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Елена Ваенга",
+    "title": "Аэропорт",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Елена Ваенга",
+    "title": "Желаю",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Елена Ваенга",
+    "title": "Тайга",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Елена Ваенга",
+    "title": "Абсент",
+    "genre": "ru_chanson"
+  },
+  {
+    "artist": "Rammstein",
+    "title": "Sonne",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rammstein",
+    "title": "Du hast",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rammstein",
+    "title": "Deutschland",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rammstein",
+    "title": "Mein Herz brennt",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rammstein",
+    "title": "Ich will",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rammstein",
+    "title": "Engel",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Nirvana",
+    "title": "Smells Like Teen Spirit",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Nirvana",
+    "title": "Come As You Are",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Nirvana",
+    "title": "Rape Me",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Nirvana",
+    "title": "Lithium",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Nirvana",
+    "title": "Something In The Way",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Nirvana",
+    "title": "In Bloom",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Linkin Park",
+    "title": "In the End",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Linkin Park",
+    "title": "Numb",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Linkin Park",
+    "title": "What I've Done",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Linkin Park",
+    "title": "Faint",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Linkin Park",
+    "title": "From the Inside",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Linkin Park",
+    "title": "Breaking the Habit",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Metallica",
+    "title": "Nothing Else Matters",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Metallica",
+    "title": "The Unforgiven",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Metallica",
+    "title": "Enter Sandman",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Metallica",
+    "title": "Master of Puppets",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Metallica",
+    "title": "The Unforgiven II",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Metallica",
+    "title": "Whiskey In the Jar",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Eminem",
+    "title": "Lose Yourself",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Eminem",
+    "title": "Mockingbird",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Eminem",
+    "title": "Without Me",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Eminem",
+    "title": "Venom",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Eminem",
+    "title": "Not Afraid",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Eminem",
+    "title": "You Don't Know",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Michael Jackson",
+    "title": "Billie Jean",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Michael Jackson",
+    "title": "Beat It",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Michael Jackson",
+    "title": "They Don't Care About Us",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Michael Jackson",
+    "title": "Thriller",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Michael Jackson",
+    "title": "Give In to Me",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Michael Jackson",
+    "title": "Don't Stop 'Til You Get Enough",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rihanna",
+    "title": "Diamonds",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rihanna",
+    "title": "Don't Stop The Music",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rihanna",
+    "title": "Disturbia",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rihanna",
+    "title": "Where Have You Been",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rihanna",
+    "title": "Breakin' Dishes",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Rihanna",
+    "title": "Rehab",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lady Gaga",
+    "title": "Judas",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lady Gaga",
+    "title": "Bad Romance",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lady Gaga",
+    "title": "Bloody Mary",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lady Gaga",
+    "title": "Shallow",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lady Gaga",
+    "title": "Always Remember Us This Way",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lady Gaga",
+    "title": "Alejandro",
+    "genre": "foreign"
+  },
+  {
+    "artist": "The Weeknd",
+    "title": "Call Out My Name",
+    "genre": "foreign"
+  },
+  {
+    "artist": "The Weeknd",
+    "title": "After Hours",
+    "genre": "foreign"
+  },
+  {
+    "artist": "The Weeknd",
+    "title": "Earned It",
+    "genre": "foreign"
+  },
+  {
+    "artist": "The Weeknd",
+    "title": "I Was Never There",
+    "genre": "foreign"
+  },
+  {
+    "artist": "The Weeknd",
+    "title": "Can't Feel My Face",
+    "genre": "foreign"
+  },
+  {
+    "artist": "The Weeknd",
+    "title": "Blinding Lights",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Billie Eilish",
+    "title": "bad guy",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Billie Eilish",
+    "title": "lovely",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Billie Eilish",
+    "title": "everything i wanted",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Billie Eilish",
+    "title": "No Time To Die",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Billie Eilish",
+    "title": "i love you",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Billie Eilish",
+    "title": "bellyache",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Imagine Dragons",
+    "title": "Believer",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Imagine Dragons",
+    "title": "Thunder",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Imagine Dragons",
+    "title": "Radioactive",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Imagine Dragons",
+    "title": "Bones",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Imagine Dragons",
+    "title": "Whatever It Takes",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Imagine Dragons",
+    "title": "Natural",
+    "genre": "foreign"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "Thunderstruck",
+    "genre": "foreign"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "Highway to Hell",
+    "genre": "foreign"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "Back In Black",
+    "genre": "foreign"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "Hells Bells",
+    "genre": "foreign"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "T.N.T.",
+    "genre": "foreign"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "Big Gun",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lana Del Rey",
+    "title": "Summertime Sadness",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lana Del Rey",
+    "title": "Young and Beautiful",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lana Del Rey",
+    "title": "West Coast",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lana Del Rey",
+    "title": "Dark Paradise",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lana Del Rey",
+    "title": "Born to Die",
+    "genre": "foreign"
+  },
+  {
+    "artist": "Lana Del Rey",
+    "title": "Cinnamon Girl",
+    "genre": "foreign"
+  },
+  {
+    "artist": "ABBA",
+    "title": "The Winner Takes It All",
+    "genre": "foreign"
+  },
+  {
+    "artist": "ABBA",
+    "title": "Dancing Queen",
+    "genre": "foreign"
+  },
+  {
+    "artist": "ABBA",
+    "title": "Gimme! Gimme! Gimme!",
+    "genre": "foreign"
+  },
+  {
+    "artist": "ABBA",
+    "title": "Money, Money, Money",
+    "genre": "foreign"
+  },
+  {
+    "artist": "ABBA",
+    "title": "Happy New Year",
+    "genre": "foreign"
+  },
+  {
+    "artist": "ABBA",
+    "title": "Mamma Mia",
+    "genre": "foreign"
   }
 ]
