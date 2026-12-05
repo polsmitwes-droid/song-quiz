@@ -55,77 +55,45 @@
     .btn-correct { background: #1f7a4c !important; border-color: #2ecc71 !important; }
     .btn-wrong { background: #8f2424 !important; border-color: #e74c3c !important; }
     .hidden { display: none !important; }
-    input[type="file"] { display: none; }
-    .small-btn { background: transparent; border: none; color: #7f8cff; width: auto; padding: 4px 8px; font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top">
       <span>Счет: <span class="score" id="score">0</span></span>
-      <button class="small-btn hidden" id="changePhotoBtn">Сменить фото</button>
     </div>
 
     <div class="card" id="card">
-      <div class="loader" id="placeholder">Загрузи селфи - нейросеть впишет тебя в сюжет случайного трека</div>
+      <div class="loader" id="placeholder">Нейросеть нарисует сцену по сюжету трека - попробуй угадать, что играет</div>
       <img id="roundImg" class="hidden" alt="Сцена из трека" />
     </div>
 
-    <input type="file" id="fileInput" accept="image/*" />
-    <button class="btn-primary" id="uploadBtn">Выбрать фото</button>
-
+    <button class="btn-primary" id="startBtn">Начать игру</button>
     <div class="options hidden" id="options"></div>
     <button class="btn-primary hidden" id="nextBtn">Следующий трек</button>
   </div>
 
   <script>
-    // Впиши сюда URL твоего бэкенда с Render (без слэша в конце)
     const API_URL = "https://song-quiz-lzea.onrender.com";
 
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const fileInput = document.getElementById("fileInput");
-    const uploadBtn = document.getElementById("uploadBtn");
-    const changePhotoBtn = document.getElementById("changePhotoBtn");
+    const startBtn = document.getElementById("startBtn");
     const placeholder = document.getElementById("placeholder");
     const roundImg = document.getElementById("roundImg");
     const optionsEl = document.getElementById("options");
     const nextBtn = document.getElementById("nextBtn");
     const scoreEl = document.getElementById("score");
 
-    let photoBlob = null;
     let currentToken = null;
     let score = 0;
 
-    uploadBtn.onclick = () => fileInput.click();
-    changePhotoBtn.onclick = () => fileInput.click();
-    nextBtn.onclick = () => startRound();
-
-    fileInput.onchange = async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      photoBlob = await resizeImage(file, 768);
-      uploadBtn.classList.add("hidden");
-      changePhotoBtn.classList.remove("hidden");
+    startBtn.onclick = () => {
+      startBtn.classList.add("hidden");
       startRound();
     };
-
-    function resizeImage(file, maxSize) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          let w = img.width, h = img.height;
-          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.85);
-        };
-        img.src = URL.createObjectURL(file);
-      });
-    }
+    nextBtn.onclick = () => startRound();
 
     async function startRound() {
       nextBtn.classList.add("hidden");
@@ -133,13 +101,10 @@
       optionsEl.innerHTML = "";
       roundImg.classList.add("hidden");
       placeholder.classList.remove("hidden");
-      placeholder.textContent = "Рисую сцену... (первый запуск может занять до минуты)";
-
-      const form = new FormData();
-      form.append("photo", photoBlob, "selfie.jpg");
+      placeholder.textContent = "Рисую сцену...";
 
       try {
-        const res = await fetch(`${API_URL}/round`, { method: "POST", body: form });
+        const res = await fetch(`${API_URL}/round`, { method: "POST" });
         if (!res.ok) throw new Error(`Ошибка ${res.status}`);
         const data = await res.json();
 
@@ -156,7 +121,7 @@
         });
         optionsEl.classList.remove("hidden");
       } catch (err) {
-        placeholder.textContent = `Не вышло: ${err.message}. Проверь API_URL и логи бэкенда.`;
+        placeholder.textContent = `Не вышло: ${err.message}`;
         nextBtn.textContent = "Попробовать еще раз";
         nextBtn.classList.remove("hidden");
       }
