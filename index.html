@@ -56,6 +56,7 @@
     .btn-wrong { background: #8f2424 !important; border-color: #e74c3c !important; }
     .hidden { display: none !important; }
   </style>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 </head>
 <body>
   <div class="app">
@@ -95,7 +96,13 @@
     };
     nextBtn.onclick = () => startRound();
 
+    let roundCount = 0;
+    const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "int-63689" }) : null;
     async function startRound() {
+      roundCount++;
+      if (roundCount > 1 && (roundCount - 1) % 7 === 0 && AdController) {
+        try { await AdController.show(); } catch (e) {}
+      }
       nextBtn.classList.add("hidden");
       optionsEl.classList.add("hidden");
       optionsEl.innerHTML = "";
