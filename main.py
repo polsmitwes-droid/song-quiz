@@ -44,7 +44,7 @@ def pick_track_and_decoys():
     same_genre = [
         f"{t['artist']} - {t['title']}"
         for t in TRACKS
-        if t.get("genre"] == genre and f"{t['artist']} - {t['title']}" != correct_label
+        if t.get("genre") == genre and f"{t['artist']} - {t['title']}" != correct_label
     ]
     if len(same_genre) < 3:
         same_genre = [
@@ -67,14 +67,13 @@ class CheckRequest(BaseModel):
 async def create_round():
     track, correct_label, options = pick_track_and_decoys()
     
-    # Собираем простой и сочный промпт для бесплатного генератора
     scene = f"Cinematic artistic scene symbolizing the song {track['title']} by {track['artist']}, dramatic lighting, highly detailed, no text, no letters"
     encoded_prompt = urllib.parse.quote(scene)
     image_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?nologo=true"
 
     try:
         req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=45) as resp:
             raw = resp.read()
             image_b64 = base64.b64encode(raw).decode("utf-8")
     except Exception as e:
