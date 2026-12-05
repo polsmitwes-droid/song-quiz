@@ -117,31 +117,39 @@ class CheckRequest(BaseModel):
     token: str
 
 
+import traceback
+
 @app.post("/round")
 async def create_round():
-    track, correct_label, options = pick_track_and_decoys()
-    prompt = generate_visual_prompt(track["artist"], track["title"])
-
     try:
-        ctype, raw = cf_request(CF_IMG_MODEL, {"prompt": prompt, "steps": 4}, timeout=45)
-        if "application/json" in ctype:
-            body = json.loads(raw.decode("utf-8"))
-            image_b64 = body["result"]["image"]
-        else:
-            image_b64 = base64.b64encode(raw).decode("utf-8")
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")
-        raise HTTPException(status_code=500, detail=f"Cloudflare {e.code}: {err_body}")
+        track, correct_label, options = pick_track_and_decoys()
+        prompt = generate_visual_prompt(track["artist"], track["title"])
+
+        try:
+            ctype, raw = cf_request(CF_IMG_MODEL, {"prompt": prompt, "steps": 4}, timeout=45)
+            if "application/json" in ctype:
+                body = json.loads(raw.decode("utf-8"))
+                image_b64 = body["result"]["image"]
+            else:
+                image_b64 = base64.b64encode(raw).decode("utf-8")
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")
+            print(f"=== CLOUDFLARE HTTP ERROR ===\n{err_body}")
+            raise HTTPException(status_code=500, detail=f"Cloudflare {e.code}: {err_body}")
+        except Exception as e:
+            print(f"=== IMAGE GEN ERROR ===\n{e}")
+            raise HTTPException(status_code=500, detail=f"Ошибка генерации: {e}")
+
+        return {
+            "image": f"data:image/jpeg;base64,{image_b64}",
+            "options": options,
+            "token": make_token(correct_label),
+        }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Ошибка генерации: {e}")
-
-    return {
-        "image": f"data:image/jpeg;base64,{image_b64}",
-        "options": options,
-        "token": make_token(correct_label),
-    }
-
-
+        tb = traceback.format_exc()
+        print("=== DETAILED BACKEND TRACEBACK ===")
+        print(tb)
+        raise HTTPException(status_code=500, detail="Internal Server Error")
 @app.post("/check")
 async def check_answer(req: CheckRequest):
     is_correct = hmac.compare_digest(make_token(req.choice), req.token)
