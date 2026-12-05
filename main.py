@@ -22,8 +22,8 @@ app.add_middleware(
 )
 
 SECRET = os.environ.get("ROUND_SECRET", "change-me-in-prod").encode()
-CF_ACCOUNT_ID = os.environ["CF_ACCOUNT_ID"].strip()
-CF_API_TOKEN = os.environ["CF_API_TOKEN"].strip()
+CF_ACCOUNT_ID = os.environ.get("CF_ACCOUNT_ID", "").strip()
+CF_API_TOKEN = os.environ.get("CF_API_TOKEN", "").strip()
 CF_IMG_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 CF_LLM_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
